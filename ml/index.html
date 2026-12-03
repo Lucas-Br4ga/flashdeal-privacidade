@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Autorização do Mercado Livre</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; }
+  h1 { font-size: 1.3rem; }
+  .btn { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 600; margin: 18px 0; border: 0; width: 100%; font-size: 1rem; cursor: pointer; }
+  .btn.sec { background: #e8e8ed; color: #1d1d1f; }
+  .err { color: #b00020; }
+  small { color: #6e6e73; }
+</style>
+</head>
+<body>
+<h1>Autorização do Mercado Livre</h1>
+<div id="ok" hidden>
+  <p>Autorização recebida. Toque no botão para entregar o código ao seu bot no Telegram (ele vale por poucos minutos e só funciona uma vez).</p>
+  <a class="btn" id="tg" href="#">Enviar para o bot no Telegram</a>
+  <button class="btn sec" id="copy" type="button">Copiar o código</button>
+  <small>Se o botão não abrir o Telegram, copie o código e mande para o bot na conversa privada.</small>
+</div>
+<p id="bad" class="err" hidden>Nenhum código de autorização chegou. Abra de novo o link de autorização que o bot mandou.</p>
+<script>
+  // Esta página não envia nada a lugar nenhum: só mostra o código e o leva ao Telegram.
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code") || "";
+  history.replaceState(null, "", location.pathname); // tira o código do endereço e do histórico
+  if (/^[A-Za-z0-9_-]{8,64}$/.test(code)) {
+    document.getElementById("ok").hidden = false;
+    document.getElementById("tg").href = "https://t.me/claudinho_Ofertas_bot?start=" + encodeURIComponent(code);
+    document.getElementById("copy").onclick = async (e) => {
+      try { await navigator.clipboard.writeText(code); e.target.textContent = "Copiado!"; }
+      catch { e.target.textContent = code; }
+    };
+  } else {
+    document.getElementById("bad").hidden = false;
+  }
+</script>
+</body>
+</html>
